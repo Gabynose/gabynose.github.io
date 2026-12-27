@@ -300,6 +300,28 @@
   height: 1rem;
 }
 
+/* Flecha con enlace al sitio: por encima del botón que cubre la tarjeta (ese abre el detalle). */
+a.project__cue {
+  z-index: 1;
+}
+
+a.project__cue:hover,
+a.project__cue:focus-visible {
+  scale: 1.12;
+}
+
+a.project__cue:focus-visible {
+  outline: 2px solid var(--c-fg);
+  outline-offset: 3px;
+}
+
+/* Sin mouse la flecha no se ve: que no atrape toques a ciegas (el sitio se abre desde las capturas). */
+@media (hover: none) {
+  a.project__cue {
+    pointer-events: none;
+  }
+}
+
 .project:hover .project__cue,
 .project:focus-within .project__cue {
   opacity: 1;

@@ -45,6 +45,7 @@ export const proyectos = [
     titulo: 'Game Feelings',
     descripcion: 'Contale a un asistente qué juego tenés ganas de jugar y te recomienda opciones a tu medida.',
     imagen: { src: 'game-feelings-preview.jpg', alt: 'Chao, el asistente de Game Feelings, preguntando qué tipo de juego buscás', color: '#38bdf8' },
+    enlace: 'https://game-feelings.vercel.app/',
     problema: 'Elegir qué jugar es agotador: hay miles de títulos y los filtros clásicos por género o puntaje no entienden lo que uno realmente quiere. Terminás mirando listas interminables o repitiendo siempre los mismos juegos.',
     solucion: 'Game Feelings convierte la búsqueda en una charla. Escribís con tus palabras lo que tenés ganas de jugar, por ejemplo "una aventura cooperativa para Switch", y una inteligencia artificial interpreta tus gustos y elige las recomendaciones. Después la app busca cada juego en la API de RAWG, una de las bases de videojuegos más grandes que existen, y te muestra las tapas, el año y el nombre en un carrusel listo para explorar. Todo con un asistente simpático que te acompaña, sonido y modo claro y oscuro.',
     galeria: [

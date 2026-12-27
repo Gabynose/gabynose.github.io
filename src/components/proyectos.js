@@ -29,28 +29,39 @@ function pillButton(label, iconName, className) {
   ]);
 }
 
-// Captura de la galería; si el proyecto tiene `enlace`, abre su sitio en una pestaña nueva.
-function shot(project, img) {
-  const picture = image(img, 'detail__img', true);
-  if (!project.enlace) return picture;
+// Enlace al sitio del proyecto (`enlace`), siempre en una pestaña nueva.
+function siteLink(project, className, child, prefix = '') {
   return el(
     'a',
     {
-      class: 'detail__link',
+      class: className,
       href: project.enlace,
       target: '_blank',
       rel: 'noopener noreferrer',
-      'aria-label': `${img.alt}. Abrir el sitio de ${project.titulo} (se abre en una pestaña nueva)`,
+      'aria-label': `${prefix}Abrir el sitio de ${project.titulo} (se abre en una pestaña nueva)`,
     },
-    picture,
+    child,
   );
+}
+
+// Captura de la galería; con `enlace`, lleva al sitio.
+function shot(project, img) {
+  const picture = image(img, 'detail__img', true);
+  return project.enlace ? siteLink(project, 'detail__link', picture, `${img.alt}. `) : picture;
+}
+
+// Flecha de la tarjeta: con `enlace` lleva al sitio; sin él es solo señal de "abrir el detalle".
+function cardCue(project) {
+  const arrow = icon('arrow-up-right', 'btn-pill__icon');
+  const className = 'project__cue btn-pill__circle';
+  return project.enlace ? siteLink(project, className, arrow) : el('span', { class: className, 'aria-hidden': 'true' }, arrow);
 }
 
 function renderCard(project) {
   const box = logoBox(project);
   const media = el('div', { class: 'project__media' }, [
     box,
-    el('span', { class: 'project__cue btn-pill__circle', 'aria-hidden': 'true' }, icon('arrow-up-right', 'btn-pill__icon')),
+    cardCue(project),
   ]);
   // El borde de la tarjeta también se tiñe con la luz de la marca.
   for (const [name, value] of Object.entries(project.luz)) media.style.setProperty(name, value);

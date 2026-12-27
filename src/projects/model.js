@@ -56,12 +56,20 @@ export function toProject(raw, index) {
     tipo = 'web';
   }
 
+  // Enlace opcional al sitio del proyecto: solo https, para no terminar en un href raro.
+  let enlace = raw.enlace ?? null;
+  if (enlace != null && !String(enlace).startsWith('https://')) {
+    warn(titulo, `enlace "${enlace}" tiene que empezar con https://. Se ignora.`);
+    enlace = null;
+  }
+
   return {
     id: `proyecto-${index + 1}`,
     titulo,
     pendiente: isPending(logo.src),
     tipo,
     vista,
+    enlace,
     descripcion: raw.descripcion ?? '',
     // En la vista imagen, `logo` guarda la ruta de la imagen (la caja la usa igual).
     logo: imagen

@@ -23,6 +23,7 @@
 //     // },
 //     efecto: 'fuego',                     // opcional: 'fuego' (humo y chispas fijos) u 'orbita' (curva de luz fija).
 //                                          // Sin esta línea, la caja lleva solo el glow.
+//     enlace: 'https://...',               // opcional: las capturas del detalle abren este sitio en una pestaña nueva.
 //     problema: 'Qué problema tenía el cliente.',
 //     solucion: 'Qué se hizo y qué cambió.',
 //     galeria: [                            // imágenes .jpg, .png, .webp o .gif (los gifs se animan solos)
@@ -49,6 +50,19 @@ export const proyectos = [
     galeria: [
       { src: '/proyectos/proyecto-4-galeria-1.png', alt: 'Pantalla de inicio de Game Feelings, con el buscador de juegos' },
       { src: '/proyectos/game-feelings-galeria-1.jpg', alt: 'Recomendaciones de juegos de terror cooperativos en un carrusel de tapas' },
+    ],
+  },
+  {
+    titulo: 'Lolaso',
+    descripcion: 'Un bot de Discord que cuenta lo que pasa en las partidas de League of Legends de tu grupo.',
+    imagen: { src: 'lolaso-preview.jpg', alt: 'Logo de Lolaso sobre un mapa de League of Legends', color: '#4a7ac0' },
+    enlace: 'https://gabynose.github.io/lolaso/',
+    problema: 'En un grupo de amigos las mejores partidas se pierden: la remontada o el pentakill se cuentan de memoria, tarde y sin pruebas. Para ver cómo le fue a cada uno hay que salir de Discord y buscar perfil por perfil.',
+    solucion: 'Lolaso lleva todo eso al servidor. Avisa quién entra a jugar y cómo terminó la partida, con vistas simple, detallada y de análisis. Las jugadas grandes tienen su propia escena, y cada jugador tiene un perfil con sus cuentas, nivel, campeones y una vitrina que puede personalizar. Hoy funciona en un servidor privado y se está preparando para abrirse a otros.',
+    galeria: [
+      { src: '/proyectos/lolaso-galeria-1.jpg', alt: 'Landing de Lolaso con un aviso de victoria en Discord' },
+      { src: '/proyectos/lolaso-galeria-2.jpg', alt: 'Aviso de remontada publicado por Lolaso' },
+      { src: '/proyectos/lolaso-galeria-3.jpg', alt: 'Perfil de jugador de Lolaso con sus cuentas y rangos' },
     ],
   },
   {

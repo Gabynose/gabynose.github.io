@@ -468,6 +468,19 @@
   object-fit: cover;
 }
 
+/* Captura con enlace al sitio del proyecto. El foco va hacia adentro: la figura recorta lo que sobresale. */
+.detail__link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.detail__link:focus-visible {
+  outline: 2px solid var(--c-fg);
+  outline-offset: -4px;
+}
+
 .detail__head {
   margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
 }

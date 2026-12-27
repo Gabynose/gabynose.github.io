@@ -29,6 +29,23 @@ function pillButton(label, iconName, className) {
   ]);
 }
 
+// Captura de la galería; si el proyecto tiene `enlace`, abre su sitio en una pestaña nueva.
+function shot(project, img) {
+  const picture = image(img, 'detail__img', true);
+  if (!project.enlace) return picture;
+  return el(
+    'a',
+    {
+      class: 'detail__link',
+      href: project.enlace,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+      'aria-label': `${img.alt}. Abrir el sitio de ${project.titulo} (se abre en una pestaña nueva)`,
+    },
+    picture,
+  );
+}
+
 function renderCard(project) {
   const box = logoBox(project);
   const media = el('div', { class: 'project__media' }, [
@@ -113,7 +130,7 @@ function renderDetail(dialog, project, labels, cardBox) {
             { class: `detail__gallery detail__gallery--${project.tipo}`, 'data-detail-fade': true },
             // Se cargan al abrir el detalle (no "lazy"): una animación a medio bajar repite solo los cuadros que llegaron y parece que titila.
             project.galeria.map((img) =>
-              el('figure', { class: /[.](gif|webp)$/i.test(img.src) ? 'detail__anim' : null }, image(img, 'detail__img', true)),
+              el('figure', { class: /[.](gif|webp)$/i.test(img.src) ? 'detail__anim' : null }, shot(project, img)),
             ),
           )
         : null,
